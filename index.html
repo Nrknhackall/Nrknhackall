@@ -1,53 +1,22 @@
 <!doctype html>
-<html lang="ja">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#1e1e1e">
-  <meta name="description" content="Nrknhackallのプロフィールと個人開発プロジェクト。ファイル一覧から読めます。">
-  <title>Nrknhackall — GitHub Profile</title>
-  <link rel="stylesheet" href="style.css?v=3">
-</head>
-<body>
-  <main class="workbench" id="app">
-    <header class="titlebar">
-      <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
-      <div class="titlebar-title"><span class="title-mark">⌘</span> Nrknhackall — GitHub Profile</div>
-      <a class="titlebar-github" href="https://github.com/Nrknhackall" target="_blank" rel="noreferrer">GitHub <span>↗</span></a>
-    </header>
-
-    <div class="workspace">
-      <aside class="activity-bar" aria-label="ツール">
-        <div class="activity-icon active" title="エクスプローラー" aria-label="エクスプローラー">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5.5h6l2 2h9v11h-17z"/><path d="M3.5 8h17"/></svg>
-        </div>
-        <a class="activity-icon" href="https://github.com/Nrknhackall?tab=repositories" target="_blank" rel="noreferrer" title="GitHubのリポジトリ" aria-label="GitHubのリポジトリ">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6.5 3.5 12 8 17.5M16 6.5l4.5 5.5-4.5 5.5M14 4l-4 16"/></svg>
-        </a>
-        <div class="activity-spacer"></div>
-        <a class="activity-icon account-icon" href="https://github.com/Nrknhackall" target="_blank" rel="noreferrer" title="GitHubプロフィール" aria-label="GitHubプロフィール">な</a>
-      </aside>
-
-      <aside class="explorer">
-        <div class="explorer-heading"><span>エクスプローラー</span><button class="more-button" aria-label="その他">···</button></div>
-        <button class="root-row" id="root-toggle" aria-expanded="true"><span class="chevron">⌄</span><span class="root-name">NRKNHACKALL</span></button>
-        <div id="file-tree" class="file-tree"></div>
-        <div class="explorer-bottom"><span>アウトライン</span><span class="chevron">›</span></div>
-        <div class="explorer-bottom"><span>タイムライン</span><span class="chevron">›</span></div>
-      </aside>
-
-      <section class="editor" aria-label="ファイル内容">
-        <div class="tab-strip" id="tabs"></div>
-        <div class="breadcrumbs" id="breadcrumbs"></div>
-        <div class="editor-scroll"><article id="document" class="document" tabindex="0"></article></div>
-        <footer class="statusbar">
-          <div class="status-left"><span class="branch"><span>⑂</span> main</span><span>↻</span><span>⨯ 0</span><span>⚠ 0</span></div>
-          <div class="status-right"><span id="line-count">Ln 1, Col 1</span><span>スペース: 2</span><span>UTF-8</span><span>CRLF</span><span>Markdown</span><a href="https://github.com/Nrknhackall/Nrknhackall" target="_blank" rel="noreferrer">⎇ GitHub</a></div>
-        </footer>
-      </section>
-    </div>
-  </main>
-  <script src="app.js?v=3"></script>
-</body>
-</html>
-
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
+<meta name="theme-color" content="#181818"><meta name="description" content="な（Nrknhackall）の個人プロフィール。制作物、ゲームサーバー運営、Discord の連絡先を紹介します。">
+<title>な | Nrknhackall</title><link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css">
+</head><body>
+<header><img src="mark.svg" width="22" height="22" alt=""><button id="fileMenu">ファイル</button><button id="viewMenu">表示</button>
+<button id="center" aria-label="コマンドパレットを開く"><i data-icon="search"></i>Nrknhackall <span>— プロフィール</span></button>
+<div class="window" aria-hidden="true"><i data-icon="minus"></i><i data-icon="square"></i><i data-icon="close"></i></div></header>
+<div id="workspace"><nav aria-label="ツール"><button id="explore" aria-label="エクスプローラー" title="エクスプローラー"><i data-icon="files"></i></button><button id="find" aria-label="サイト内検索" title="サイト内検索"><i data-icon="search"></i></button><button id="console" aria-label="ターミナル" title="ターミナル"><i data-icon="terminal"></i></button></nav>
+<button id="shade" aria-label="サイドバーを閉じる" hidden></button>
+<aside id="side"><div class="sidehead"><span id="sideTitle"></span><button id="hideSide" aria-label="サイドバーを閉じる"><i data-icon="close"></i></button></div>
+<div id="explorer"><button id="root"></button><div id="tree"></div></div>
+<div id="search" hidden><input id="query" aria-label="ファイル名・本文を検索" placeholder="ファイル名・本文を検索"><div id="results"></div></div>
+<div id="sideGrip" class="grip" role="separator" tabindex="0" aria-label="サイドバーの幅" aria-orientation="vertical"></div></aside>
+<main><div id="tabs" aria-label="開いているファイル"></div><div id="crumb"></div><div id="reader"><article id="doc" tabindex="-1"></article></div>
+<section id="terminal" aria-label="疑似ターミナル"><div id="termGrip" class="grip" role="separator" tabindex="0" aria-label="ターミナルの高さ" aria-orientation="horizontal"></div>
+<div class="panelhead"><span>ターミナル</span><small>profile</small><button id="hideTerm" aria-label="ターミナルを閉じる"><i data-icon="close"></i></button></div>
+<div id="shell"><div class="hint">利用できるコマンドは help で確認できます。</div><div id="log" role="log"></div><label><b>profile&nbsp;›</b><input id="command" aria-label="コマンド入力" autocomplete="off" spellcheck="false"></label></div></section></main></div>
+<footer><span class="remote"><i data-icon="code"></i></span><span id="status"></span><span class="mode">閲覧モード</span><span>UTF-8</span></footer>
+<dialog id="palette" aria-label="コマンドパレット"><input id="filter" aria-label="コマンドを検索" placeholder="コマンドまたはファイルを検索" autocomplete="off"><div id="choices"></div></dialog>
+<script type="module" src="app.js"></script></body></html>
