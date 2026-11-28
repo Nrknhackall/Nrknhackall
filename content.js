@@ -1,19 +1,66 @@
-// 本文、外部リンク、ファイル間の案内はこのファイルで編集します。
+// 本文とリンクの編集元。制作物の概要は about.md の索引でも使います。
 const github = "https://github.com/Nrknhackall";
-const projects = [
-  ["ops-canvas", "インシデント対応の記録", "初動から振り返りまで、状態の変更と対応内容をタイムラインで追えます。"],
-  ["webhook-relay", "Webhook の配信", "署名検証、再送、配信履歴を扱うリレーです。配信に失敗したイベントも追跡できます。"],
-  ["trace-lens", "ログとメトリクスの集計", "イベントをサービス単位で集計し、エラー率やレイテンシの概要を返す API です。"],
-  ["shift-optimizer", "シフト案の作成", "勤務希望と必要な条件からシフト案を作ります。同じ入力と seed から同じ案を生成できます。"]
-];
+const projects = {
+  "ops-canvas": {
+    summary: "インシデントの対応記録",
+    intro: "障害対応中に、誰が何を確認したかを書き残すための API です。",
+    paragraphs: ["インシデントには担当者と重要度を設定し、調査メモはタイムラインに追記します。各メモには書いた人と時刻が残ります。"],
+    heading: "記録の分け方",
+    note: "読み書きの単位はワークスペースです。X-Workspace-Id で対象を指定し、別のワークスペースの記録は取得できないようにしています。"
+  },
+  "webhook-relay": {
+    summary: "Webhook の重複受付を防ぐ",
+    intro: "同じイベントが二度届いたらどう扱うか。Go で書いた Webhook 受付 API で、その動きを試せます。",
+    example: "POST /v1/messages\nIdempotency-Key: order-42",
+    note: "このキーでもう一度リクエストすると、最初の配信記録を返します。記録はメモリに保持し、手動の replay で状態を PENDING に戻せます。"
+  },
+  "trace-lens": {
+    summary: "サービスごとのエラー率と応答時間",
+    intro: "ログ・メトリクス・トレースを受け取り、サービスごとに集計する API です。",
+    heading: "エラーを絞り込む",
+    example: "GET /v1/events?service=checkout&level=error",
+    note: "一覧で個々のイベントを追えます。全体を見たいときは /v1/services でエラー率と処理時間の p95 を取得できます。処理時間のないイベントは p95 の計算から外しています。"
+  },
+  "shift-optimizer": {
+    summary: "勤務日の条件からシフト案を作る",
+    intro: "シフトごとに、勤務できる日と必要なスキルが合う人を探します。",
+    paragraphs: ["候補が複数いるときは seed とシフトの順番で担当を選びます。同じ入力で割り当てを再現できるので、条件を変えたときの差を追えます。"],
+    note: "候補がいない枠は空けたままにし、結果に対象のシフト ID と理由を添えます。"
+  }
+};
+const projectFile = name => "projects/" + name + ".md";
 export const files = new Map([
-  ["about.md", {title:"な", handle:"Nrknhackall", intro:"個人で小さなツールを作っています。作ったものやコードは GitHub に置いています。", links:[["github.com/Nrknhackall", github]], sections:[
-    ["制作物", projects.map(([name, summary]) => [summary, "projects/" + name + ".md"])],
-    ["活動と連絡先", [["できること","skills.md"],["個人開発とサーバー運営","activity.md"],["Cauliflower Network","services/cauliflower-network.md"],["Discord","contact.md"]]]
-  ]}],
-  ["skills.md",{title:"できること",intro:"開発や運用で使う小さなツールを作っています。", paragraphs:["個人ツール・Web アプリの制作、Discord BOT の開発、ゲームサーバーの構築・運用に取り組んでいます。"],sections:[["関連ファイル",[["活動内容","activity.md"]]]]}],
-  ["activity.md",{title:"活動",intro:"個人でツールや Web アプリ、Discord BOT を開発しています。",paragraphs:["Cauliflower Network では、ゲームサーバーの構築と日々の運用を行っています。"],sections:[["運営サービス",[["Cauliflower Network","services/cauliflower-network.md"]]]]}],
-  ...projects.map(([name, summary, detail]) => ["projects/"+name+".md",{title:name,intro:summary+"。",paragraphs:[detail],links:[["GitHub でコードを見る",github+"/"+name]]}]),
-  ["services/cauliflower-network.md",{title:"Cauliflower Network",intro:"ゲームサーバーを提供・運営しています。",links:[["公式サイトを見る","https://www.cauliflowernetwork.jp/"]]}],
-  ["contact.md",{title:"連絡先",intro:"ご連絡は Discord でお願いします。",discord:"n_r_k_n_main"}]
+  ["about.md", {
+    title: "な", handle: "Nrknhackall",
+    intro: "個人で小さな Web アプリや Discord BOT を作っています。",
+    service: ["ゲームサーバーは ", "Cauliflower Network", " で運営しています。", "services/cauliflower-network.md"],
+    links: [["GitHub プロフィール", github]],
+    sections: [["作ったもの", Object.entries(projects).map(([name, project]) => [project.summary, projectFile(name)])]],
+    related: [["使っている技術","skills.md"],["活動メモ","activity.md"],["Discord 連絡先","contact.md"]]
+  }],
+  ["skills.md", {
+    title: "使っている技術",
+    intro: "普段書いているコードと、そこで使っている言語やライブラリです。",
+    terms: [
+      ["TypeScript / Fastify", "trace-lens のイベント受付と集計 API に使っています。受信データは Zod で検証します。"],
+      ["Go", "webhook-relay の HTTP ハンドラーは標準ライブラリの net/http で書いています。"],
+      ["HTML / CSS / JavaScript", "このサイトのファイルツリーやタブも JavaScript で組んでいます。GitHub Pages でそのまま配信できる構成です。"]
+    ]
+  }],
+  ["activity.md", {
+    title: "活動メモ",
+    intro: "コードを公開しているものは、開発や運用の途中で使う道具が中心です。インシデントの記録や、ログを後から調べるための API などがあります。",
+    related: [["対応記録の実装",projectFile("ops-canvas")],["ログの集計",projectFile("trace-lens")]],
+    heading: "ゲームサーバーの運営",
+    note: "サーバーの構築から、公開後の運用まで担当しています。",
+    sections: [["", [["ゲームサーバーの提供・運営","services/cauliflower-network.md"]]]]
+  }],
+  ...Object.entries(projects).map(([title, project]) => [projectFile(title), {
+    title, ...project, links: [["GitHub で実装を読む", github + "/" + title]]
+  }]),
+  ["services/cauliflower-network.md",{
+    title:"Cauliflower Network", intro:"ゲームサーバーを提供しています。サービスの案内は公式サイトにまとめています。",
+    links:[["www.cauliflowernetwork.jp","https://www.cauliflowernetwork.jp/"]]
+  }],
+  ["contact.md",{title:"Discord",intro:"連絡はこちらのユーザー名までお願いします。",discord:"n_r_k_n_main"}]
 ]);
