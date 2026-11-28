@@ -3,52 +3,51 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f7f4">
-  <meta name="description" content="Nrknhackallの個人開発とGitHubに置いているプロジェクト。">
-  <title>Nrknhackall</title>
-  <link rel="stylesheet" href="style.css?v=2">
+  <meta name="theme-color" content="#1e1e1e">
+  <meta name="description" content="Nrknhackallのプロフィールと個人開発プロジェクト。ファイル一覧から読めます。">
+  <title>Nrknhackall — GitHub Profile</title>
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
-  <header class="site-header">
-    <a class="site-name" href="#top">Nrknhackall</a>
-    <nav><a href="#projects">作ったもの</a><a href="https://github.com/Nrknhackall" target="_blank" rel="noreferrer">GitHub ↗</a></nav>
-  </header>
+  <main class="workbench" id="app">
+    <header class="titlebar">
+      <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="titlebar-title"><span class="title-mark">⌘</span> Nrknhackall — GitHub Profile</div>
+      <a class="titlebar-github" href="https://github.com/Nrknhackall" target="_blank" rel="noreferrer">GitHub <span>↗</span></a>
+    </header>
 
-  <main id="top" class="page">
-    <aside class="intro">
-      <p class="small-label">こんにちは</p>
-      <h1>な<br><span>Nrknhackall</span></h1>
-      <p class="bio">個人で小さなツールを作っています。作ったものやコードはGitHubに置いています。</p>
-      <a class="profile-link" href="https://github.com/Nrknhackall" target="_blank" rel="noreferrer">github.com/Nrknhackall ↗</a>
-    </aside>
+    <div class="workspace">
+      <aside class="activity-bar" aria-label="ツール">
+        <div class="activity-icon active" title="エクスプローラー" aria-label="エクスプローラー">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5.5h6l2 2h9v11h-17z"/><path d="M3.5 8h17"/></svg>
+        </div>
+        <a class="activity-icon" href="https://github.com/Nrknhackall?tab=repositories" target="_blank" rel="noreferrer" title="GitHubのリポジトリ" aria-label="GitHubのリポジトリ">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6.5 3.5 12 8 17.5M16 6.5l4.5 5.5-4.5 5.5M14 4l-4 16"/></svg>
+        </a>
+        <div class="activity-spacer"></div>
+        <a class="activity-icon account-icon" href="https://github.com/Nrknhackall" target="_blank" rel="noreferrer" title="GitHubプロフィール" aria-label="GitHubプロフィール">な</a>
+      </aside>
 
-    <section class="work" id="projects">
-      <div class="section-title"><h2>作ったもの</h2><span>Projects</span></div>
-      <p class="section-intro">開発や運用まわりの小さなプロジェクト。</p>
+      <aside class="explorer">
+        <div class="explorer-heading"><span>エクスプローラー</span><button class="more-button" aria-label="その他">···</button></div>
+        <button class="root-row" id="root-toggle" aria-expanded="true"><span class="chevron">⌄</span><span class="root-name">NRKNHACKALL</span></button>
+        <div id="file-tree" class="file-tree"></div>
+        <div class="explorer-bottom"><span>アウトライン</span><span class="chevron">›</span></div>
+        <div class="explorer-bottom"><span>タイムライン</span><span class="chevron">›</span></div>
+      </aside>
 
-      <article class="project">
-        <div class="project-heading"><h3><a href="https://github.com/Nrknhackall/ops-canvas" target="_blank" rel="noreferrer">ops-canvas <span>↗</span></a></h3><span class="language">TypeScript</span></div>
-        <p>インシデント対応の記録とタイムライン。初動から振り返りまでをひとつの流れで扱います。</p>
-      </article>
-      <article class="project">
-        <div class="project-heading"><h3><a href="https://github.com/Nrknhackall/webhook-relay" target="_blank" rel="noreferrer">webhook-relay <span>↗</span></a></h3><span class="language">Go</span></div>
-        <p>Webhookの署名検証、再送、配信履歴を扱うリレー。</p>
-      </article>
-      <article class="project">
-        <div class="project-heading"><h3><a href="https://github.com/Nrknhackall/trace-lens" target="_blank" rel="noreferrer">trace-lens <span>↗</span></a></h3><span class="language">TypeScript</span></div>
-        <p>ログやメトリクスを受け取り、サービスごとの状態を返すAPI。</p>
-      </article>
-      <article class="project">
-        <div class="project-heading"><h3><a href="https://github.com/Nrknhackall/shift-optimizer" target="_blank" rel="noreferrer">shift-optimizer <span>↗</span></a></h3><span class="language">TypeScript</span></div>
-        <p>勤務希望や必要な条件から、シフト案を作るツール。</p>
-      </article>
-
-      <p class="more"><a href="https://github.com/Nrknhackall?tab=repositories" target="_blank" rel="noreferrer">ほかのリポジトリを見る ↗</a></p>
-    </section>
+      <section class="editor" aria-label="ファイル内容">
+        <div class="tab-strip" id="tabs"></div>
+        <div class="breadcrumbs" id="breadcrumbs"></div>
+        <div class="editor-scroll"><article id="document" class="document" tabindex="0"></article></div>
+        <footer class="statusbar">
+          <div class="status-left"><span class="branch"><span>⑂</span> main</span><span>↻</span><span>⨯ 0</span><span>⚠ 0</span></div>
+          <div class="status-right"><span id="line-count">Ln 1, Col 1</span><span>スペース: 2</span><span>UTF-8</span><span>CRLF</span><span>Markdown</span><a href="https://github.com/Nrknhackall/Nrknhackall" target="_blank" rel="noreferrer">⎇ GitHub</a></div>
+        </footer>
+      </section>
+    </div>
   </main>
-
-  <footer class="site-footer"><span>Nrknhackall</span><span>個人開発の記録</span><span><a href="https://github.com/Nrknhackall" target="_blank" rel="noreferrer">GitHub ↗</a></span></footer>
+  <script src="app.js?v=3"></script>
 </body>
 </html>
-
 
