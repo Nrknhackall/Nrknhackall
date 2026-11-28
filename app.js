@@ -160,6 +160,16 @@ function renderTabs() {
   }
   $("tabs").querySelector(".active")?.scrollIntoView({block:"nearest",inline:"nearest"});
 }
+function fileLink(target, label, cls) {
+  const link = el("a", label, cls);
+  link.href = "#" + target;
+  link.onclick = event => {
+    if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+    event.preventDefault();
+    openFile(target);
+  };
+  return link;
+}
 function renderDocument() {
   const doc = $("doc");
   const path = state.active;
@@ -167,7 +177,11 @@ function renderDocument() {
   doc.replaceChildren();
   $("reader").scrollTop = 0;
   $("crumb").replaceChildren("Nrknhackall");
-  for (const part of path?.split("/") || []) $("crumb").append(icon("right"),part);
+  for (const part of path?.split("/") || []) {
+    $("crumb").append(icon("right"));
+    if (part === nameOf(path)) $("crumb").append(icon("md","md"));
+    $("crumb").append(part);
+  }
   $("status").textContent = path || "開始画面";
   document.title = (path || "開始画面")+" — Nrknhackall";
   if (!file) {
@@ -175,21 +189,42 @@ function renderDocument() {
     return;
   }
   const title = el("h1",file.title);
-  if (file.handle) title.append(el("small","@"+file.handle));
-  doc.append(title,el("p",file.intro));
+  if (file.handle) title.append(el("small","/  "+file.handle));
+  doc.append(title,el("p",file.intro,"intro"));
+  if (file.service) {
+    const [prefix,label,suffix,target] = file.service;
+    doc.lastChild.append(el("br"), prefix, fileLink(target,label), suffix);
+  }
   for (const line of file.paragraphs || []) doc.append(el("p",line));
+  if (file.terms) {
+    const list = el("dl");
+    for (const [term,description] of file.terms) list.append(el("dt",term),el("dd",description));
+    doc.append(list);
+  }
+  if (file.heading) doc.append(el("h2",file.heading));
+  if (file.example) {
+    const pre = el("pre");
+    pre.append(el("code",file.example));
+    doc.append(pre);
+  }
+  if (file.note) doc.append(el("p",file.note));
   for (const [label,url] of file.links || []) {
     const a = el("a",label,"external");
     a.href=url; a.append(icon("external")); a.target="_blank"; a.rel="noreferrer";
     doc.append(a);
   }
   for (const [heading,rows] of file.sections || []) {
-    doc.append(el("h2",heading));
+    if (heading) doc.append(el("h2",heading));
     for (const [label,target] of rows) {
-      const node = button("",()=>openFile(target),"docrow");
-      node.append(icon("md","md"),el("strong",nameOf(target)),el("span",label));
+      const node = fileLink(target,"","docrow");
+      node.append(el("strong",files.get(target).title),el("span",label));
       doc.append(node);
     }
+  }
+  if (file.related) {
+    const links = el("div","","related");
+    for (const [label,target] of file.related) links.append(fileLink(target,label));
+    doc.append(links);
   }
   if (file.discord) {
     const feedback = el("p","","feedback");
@@ -200,7 +235,9 @@ function renderDocument() {
         feedback.textContent="コピーしました";
       } catch {feedback.textContent="コピーできませんでした。ユーザー名を選択してコピーしてください";}
     },"copy");
-    doc.append(el("h2","Discord"),el("code",file.discord),copy,feedback);
+    const address = el("div","","address");
+    address.append(el("code",file.discord),copy);
+    doc.append(address,feedback);
   }
 }
 function render() {renderTree();renderTabs();renderDocument();layout();}
@@ -232,8 +269,9 @@ function route() {
 }
 window.addEventListener("hashchange",route);
 function plain(file) {
-  return [file.title,file.handle,file.intro,...file.paragraphs || [],...(file.links || []).flat(),
-    ...(file.sections || []).flat(3),file.discord].filter(Boolean).join("\n");
+  return [file.title,file.handle,file.intro,file.service?.slice(0,3).join(""),...file.paragraphs || [],...(file.links || []).flat(),
+    file.heading,file.example,file.note,...(file.terms || []).flat(),
+    ...(file.sections || []).flat(3),...(file.related || []).flat(),file.discord].filter(Boolean).join("\n");
 }
 function results() {
   const query=$("query").value.trim().toLowerCase();
