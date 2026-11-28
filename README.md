@@ -1,12 +1,12 @@
-# Nrknhackall
+## ようこそ
 
-個人開発で、小さな開発・運用ツールを作っています。
+気になったら、まず作る。
 
-### 最近作ったもの
+個人開発で、開発や運用に使う小さなツールを作っています。
 
-- [ops-canvas](https://github.com/Nrknhackall/ops-canvas) — インシデント対応の記録とタイムライン
-- [webhook-relay](https://github.com/Nrknhackall/webhook-relay) — Webhookの再送や署名検証を試せるリレー
-- [trace-lens](https://github.com/Nrknhackall/trace-lens) — ログやメトリクスをまとめて見るためのAPI
-- [shift-optimizer](https://github.com/Nrknhackall/shift-optimizer) — 条件を指定してシフト案を作るツール
+### 作ったもの
 
-気になった仕組みを、小さく作って動かしながら試しています。
+- [ops-canvas](https://github.com/Nrknhackall/ops-canvas) — インシデント対応の記録ツール
+- [webhook-relay](https://github.com/Nrknhackall/webhook-relay) — Webhook配信を試せるリレー
+- [trace-lens](https://github.com/Nrknhackall/trace-lens) — ログやメトリクスを扱うAPI
+- [shift-optimizer](https://github.com/Nrknhackall/shift-optimizer) — シフト案を作るツール
